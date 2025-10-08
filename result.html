@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; text-align: center; }
+        .container { max-width: 800px; margin: auto; border: 1px solid #ccc; padding: 20px; border-radius: 10px; background-color: #f7f9fc; }
+        ul { text-align: left; }
+        h2 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Predicted Colleges Based on Your Percentile</h2>
+        <p id="summary"></p>
+        <div id="collegeList"></div>
+    </div>
+
+    <script>
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                percentile: parseFloat(params.get("percentile")),
+                admissionType: params.get("admissionType"),
+                category: params.get("category"),
+                branch: params.get("branch")
+            };
+        }
+
+        function displayResult() {
+            const { percentile, admissionType, category, branch } = getQueryParams();
+
+            document.getElementById("summary").innerHTML = `
+                <strong>Percentile:</strong> ${percentile}<br>
+                <strong>Admission Type:</strong> ${admissionType}<br>
+                <strong>Category:</strong> ${category}<br>
+                <strong>Preferred Branch:</strong> ${branch.replace(/&/g, 'and')}
+            `;
+
+            let collegeList = "<ul>";
+
+            if (percentile >= 85) {
+                collegeList += `
+                   <li>College of Engineering Pune (COEP)</li>
+                    <li>Veermata Jijabai Technological Institute (VJTI), Mumbai</li>
+                    <li>MIT World Peace University (MIT WPU), Pune</li>
+                    <li>Vishwakarma Institute of Technology (VIT), Pune</li>
+                    <li>G.H. Raisoni College of Engineering (GHRCE), Nagpur</li>
+                    <li>Ramdeobaba College of Engineering and Management (RCOEM), Nagpur</li>
+                    <li>D.J. Sanghvi College of Engineering (DJSCE), Mumbai</li>
+                    <li>Walchand College of Engineering, Sangli</li>
+                    <li>Shri Ramdeobaba College of Engineering, Nagpur</li>
+                    <li>Shri Guru Gobind Singhji Institute of Engineering and Technology (SGGS), Nanded</li>
+                    <li>Dr. Babasaheb Ambedkar Technological University (DBATU), Lonere</li>
+                    <li>Bharati Vidyapeeth Deemed University College of Engineering, Pune</li>
+                    <li>Yeshwantrao Chavan College of Engineering (YCCE), Nagpur</li>
+                    <li>Institute of Chemical Technology (ICT), Mumbai</li>
+                    <li>Dwarkadas J. Sanghvi College of Engineering, Mumbai</li>`;
+            } else if (percentile >= 65) {
+                collegeList += `
+                    <li>Sinhgad College of Engineering, Pune</li>
+                    <li>Fr. Conceicao Rodrigues College of Engineering (CRCE), Mumbai</li>
+                    <li>Pimpri Chinchwad College of Engineering (PCCOE), Pune</li>
+                    <li>Datta Meghe College of Engineering (DMCE), Navi Mumbai</li>
+                    <li>Shivajirao S. Jondhale College of Engineering, Thane</li>
+                    <li>AISSMS College of Engineering, Pune</li>
+                    <li>SIES Graduate School of Technology, Navi Mumbai</li>
+                    <li>Priyadarshini College Of Engineering, Nagpur</li>
+                    <li>JSPM's Rajarshi Shahu College of Engineering (RSCOE), Pune</li>
+                    <li>Terna Engineering College, Navi Mumbai</li>
+                    <li>Marathwada Mitra Mandal's College of Engineering (MMCOE), Pune</li>
+                    <li>Vishwakarma Institute of Information Technology (VIIT), Pune</li>
+                    <li>St. Francis Institute of Technology (SFIT), Mumbai</li>
+                    <li>K.J. Somaiya Institute of Engineering and Information Technology, Mumbai</li>
+                    <li>BVCOE, Navi Mumbai</li>
+                    <li>Rizvi College of Engineering, Mumbai</li>`;
+            } else {
+                collegeList += `
+                    <li>Universal College of Engineering, Mumbai</li>
+                    <li>Lokmanya Tilak College of Engineering, Navi Mumbai</li>
+                    <li>Dr. D.Y. Patil Institute of Technology, Pimpri</li>
+                    <li>Bharati Vidyapeeth College of Engineering, Navi Mumbai</li>
+                    <li>Rajiv Gandhi Institute of Technology (RGIT), Mumbai</li>
+                    <li>VIVA Institute of Technology, Virar</li>
+                    <li>Ideal Institute of Technology, Wada</li>
+                    <li>G.V. Acharya Institute of Engineering and Technology, Karjat</li>
+                    <li>Shree L.R. Tiwari College of Engineering, Mumbai</li>
+                    <li>A.C. Patil College of Engineering, Navi Mumbai</li>
+                    <li>St. John College of Engineering, Palghar</li>
+                    <li>Saraswati College of Engineering, Navi Mumbai</li>
+                    <li>Mahatma Gandhi Mission’s College of Engineering, Nanded</li>
+                    <li>Shivajirao S. Jondhale College of Engineering & Technology, Asangaon</li>
+                    <li>Datta Meghe Institute of Engineering, Technology & Research, Wardha</li>`;
+            }
+
+            collegeList += "</ul>";
+            document.getElementById("collegeList").innerHTML = collegeList;
+        }
+
+        displayResult();
+    </script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COLLEGE HUNT - MHT CET Predictor 2025</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fa;
+      
+      color: #2c3e50;
+    } */
+    body {
+      background-image: url('image.jpg'); /* Change the path to your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Optional: makes background stay on scroll */
+    }
+
+    .header {
+      background-color: #1b2a49;
+      padding: 20px 40px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .header .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #00e6e6;
+    }
+
+    .nav {
+      display: flex;
+    }
+
+    .nav a {
+      color: #ffffffcc;
+      text-decoration: none;
+      margin-left: 40px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav a:hover {
+      color: #ffffff;
+    }
+
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 26px;
+      color: white;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #d9eaf3 0%, #f7f9fb 100%);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      color: #1b2a49;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #555;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px 40px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .container h2 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #1b2a49;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 16px;
+      background-color: #fdfdfd;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    .error-msg {
+      color: red;
+      font-size: 13px;
+      margin-top: -15px;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background-color: #1b2a49;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #24395e;
+    }
+
+    .loader {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #1b2a49;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 0.8s linear infinite;
+      margin: 20px auto;
+      display: none;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      margin-top: 80px;
+      background-color: #1b2a49;
+      color: #cccccc;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    footer h1 {
+      font-size: 20px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        background-color: #1b2a49;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        z-index: 1000;
+      }
+
+      .nav.show {
+        display: flex;
+      }
+
+      .nav a {
+        margin: 10px 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .container {
+        margin: 20px;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">College Hunt</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <div class="nav" id="nav">
+      <a href="#">Home</a>
+      <a href="#">Predictor</a>
+      <a href="#">Colleges</a>
+      <a href="about.html">About</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <h1>MHT-CET College Predictor 2025</h1>
+    <p>Discover the best colleges and branches for you based on your expected MHT-CET percentile.</p>
+  </section>
+
+  <!-- FORM -->
+  <div class="container fade-in">
+    <h2>Check Your Opportunities</h2>
+
+    <label for="percentile">Expected MHT-CET Percentile</label>
+    <input type="number" id="percentile" placeholder="Enter percentile between 1 and 100" min="1" max="100">
+    <span class="error-msg" id="percentileError">Please enter a valid percentile (1–100).</span>
+
+    <label for="admissionType">Admission Type</label>
+    <select id="admissionType">
+      <option value="state">State-level</option>
+      <option value="home">Home University</option>
+      <option value="other">Other University</option>
+    </select>
+
+    <label for="category">Category</label>
+    <select id="category">
+      <option value="general">General</option>
+      <option value="obc">OBC</option>
+      <option value="sc">SC</option>
+      <option value="st">ST</option>
+      <option value="vjnt">VJNT</option>
+      <option value="other">Other</option>
+    </select>
+
+    <label for="branch">Preferred Engineering Branch</label>
+    <select id="branch">
+      <option value="ai&ds">AI & Data Science</option>
+      <option value="cs">Computer Science</option>
+      <option value="it">Information Technology</option>
+      <option value="me">Mechanical Engineering</option>
+      <option value="ce">Civil Engineering</option>
+      <option value="che">Chemical Engineering</option>
+    </select>
+
+    <button onclick="redirectToResult()">Check Colleges</button>
+    <div class="loader" id="loader"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <h1>College Hunt – MHT CET Based Predictions</h1>
+    <p>Based on historical cutoffs and trends from MHT CET. Accuracy may vary depending on category and admission type.</p>
+    <p>&copy; 2025 College Hunt | All rights reserved.</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("nav");
+      nav.classList.toggle("show");
+    }
+
+    function redirectToResult() {
+      const percentile = document.getElementById("percentile").value.trim();
+      const admissionType = document.getElementById("admissionType").value;
+      const category = document.getElementById("category").value;
+      const branch = document.getElementById("branch").value;
+      const errorMsg = document.getElementById("percentileError");
+      const loader = document.getElementById("loader");
+
+      if (!percentile || percentile < 1 || percentile > 100) {
+        errorMsg.style.display = "block";
+        return;
+      } else {
+        errorMsg.style.display = "none";
+      }
+
+      loader.style.display = "block";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        window.location.href = `result.html?percentile=${percentile}&admissionType=${admissionType}&category=${category}&branch=${branch}`;
+      }, 1000);
+    }
+
+    window.addEventListener('load', () => {
+      document.querySelector('.container').classList.add('fade-in');
+      document.querySelector('.hero').classList.add('fade-in');
+    });
+  </script>
+
+</body>
+</html>
